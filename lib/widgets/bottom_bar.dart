@@ -20,12 +20,11 @@ class BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const double triangleWidth = 60.0;
-    const double triangleHeight = 13.0;
+    const double triangleWidth = 65.0;
+    const double triangleHeight = 25.0;
 
     return Container(
       color: const Color(0xFF282A2F),
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -42,7 +41,7 @@ class BottomBar extends StatelessWidget {
               duration: const Duration(milliseconds: 300),
               child: CustomPaint(
                 size: const Size(triangleWidth, triangleHeight),
-                painter: DownwardTrianglePainter(
+                painter: DownwardHalfEllipsePainter(
                   color: Colors.white,
                   glow: true,
                 ),
@@ -66,7 +65,7 @@ class BottomBar extends StatelessWidget {
                       size: 26,
                       color: isSelected ? Colors.white : Colors.grey,
                     ),
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 50),
                   ],
                 ),
               );
@@ -78,22 +77,19 @@ class BottomBar extends StatelessWidget {
   }
 }
 
-class DownwardTrianglePainter extends CustomPainter {
+class DownwardHalfEllipsePainter extends CustomPainter {
   final Color color;
   final bool glow;
 
-  DownwardTrianglePainter({required this.color, this.glow = false});
+  DownwardHalfEllipsePainter({required this.color, this.glow = false});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(0, 0)
-      ..lineTo(size.width, 0)
-      ..lineTo(size.width / 2, size.height)
-      ..close();
+    final Rect rect = Rect.fromLTWH(0, 0, size.width, size.height);
+
+    final path = Path()..addArc(rect, 0, 3.1415926535);
 
     if (glow) {
-      // Draw a blurred, semi-transparent glow behind the main triangle
       final glowPaint = Paint()
         ..color = color.withOpacity(0.45)
         ..style = PaintingStyle.fill
@@ -102,7 +98,6 @@ class DownwardTrianglePainter extends CustomPainter {
       canvas.drawPath(path, glowPaint);
     }
 
-    // Draw the solid triangle on top (color parameter controls fill)
     final fillPaint = Paint()
       ..color = color
       ..style = PaintingStyle.fill;
@@ -111,5 +106,5 @@ class DownwardTrianglePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(DownwardTrianglePainter oldDelegate) => true;
+  bool shouldRepaint(covariant DownwardHalfEllipsePainter oldDelegate) => true;
 }

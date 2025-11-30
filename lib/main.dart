@@ -10,22 +10,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Define your custom dark theme colors
-    final Color backgroundColor = const Color(0xFF1F2125);
-    final Color accentColor = Colors.orangeAccent;
+    final Color backgroundColor = const Color.fromARGB(255, 31, 31, 31);
 
     final ThemeData darkTheme = ThemeData(
+      fontFamily: 'Montserrat',
       brightness: Brightness.dark,
       scaffoldBackgroundColor: backgroundColor,
-      colorScheme: ColorScheme.dark(
-        primary: accentColor,
-        secondary: accentColor,
-        background: backgroundColor,
-        surface: const Color(0xFF2A2D33),
-      ),
+      colorScheme: ColorScheme.dark(background: backgroundColor),
       appBarTheme: AppBarTheme(
         backgroundColor: backgroundColor,
-        elevation: 0,
+        elevation: 2, // subtle shadow
         titleTextStyle: const TextStyle(
           color: Colors.white,
           fontWeight: FontWeight.bold,
@@ -38,7 +32,6 @@ class MyApp extends StatelessWidget {
         bodyMedium: TextStyle(color: Colors.white70),
         titleLarge: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
       ),
-      cardColor: const Color(0xFF2A2D33),
       iconTheme: const IconThemeData(color: Colors.white70),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
