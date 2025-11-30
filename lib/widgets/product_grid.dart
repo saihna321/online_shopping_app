@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:online_shopping_app/data/dummy_products.dart';
+import 'package:online_shopping_app/screens/product_detail.dart';
 import 'package:online_shopping_app/widgets/ProductCard.dart';
 
 class ProductGrid extends StatelessWidget {
@@ -13,7 +14,13 @@ class ProductGrid extends StatelessWidget {
           child: ProductCard(
             product: dummyProducts[0],
             onPressed: () {
-              print('Tapped ${dummyProducts[0].name}');
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      ProductDetailsScreen(product: dummyProducts[0]),
+                ),
+              );
             },
           ),
         ),
@@ -22,7 +29,13 @@ class ProductGrid extends StatelessWidget {
           child: ProductCard(
             product: dummyProducts[1],
             onPressed: () {
-              print('Tapped ${dummyProducts[1].name}');
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      ProductDetailsScreen(product: dummyProducts[1]),
+                ),
+              );
             },
           ),
         ),

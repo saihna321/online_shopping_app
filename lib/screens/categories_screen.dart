@@ -45,7 +45,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 },
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 20),
 
               // Category horizontal filter
               CategoryFilter(
@@ -54,8 +54,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   // TODO: filter products by category
                 },
               ),
-
-              const SizedBox(height: 16),
 
               // Make the rest scrollable
               Expanded(
