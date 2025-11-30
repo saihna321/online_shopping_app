@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:online_shopping_app/widgets/ProductCard.dart';
 import 'package:online_shopping_app/widgets/ontsloh.dart';
+import 'package:online_shopping_app/widgets/product_grid.dart';
 import '../data/dummy_products.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -41,13 +42,19 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          actions: const [Icon(Icons.shopping_bag)],
+          actions: const [
+            Padding(
+              padding: EdgeInsetsGeometry.all(20),
+              child: Badge(smallSize: 8, child: Icon(Icons.shopping_bag)),
+            ),
+          ],
         ),
       ),
 
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             OntslohBaraa(),
             const SizedBox(height: 20),
@@ -60,49 +67,8 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: ProductCard(
-                    product: dummyProducts[0],
-                    onPressed: () {
-                      print('Tapped ${dummyProducts[0].name}');
-                    },
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ProductCard(
-                    product: dummyProducts[1],
-                    onPressed: () {
-                      print('Tapped ${dummyProducts[1].name}');
-                    },
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: ProductCard(
-                    product: dummyProducts[0],
-                    onPressed: () {
-                      print('Tapped ${dummyProducts[0].name}');
-                    },
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ProductCard(
-                    product: dummyProducts[1],
-                    onPressed: () {
-                      print('Tapped ${dummyProducts[1].name}');
-                    },
-                  ),
-                ),
-              ],
-            ),
+            ProductGrid(),
+            ProductGrid(),
           ],
         ),
       ),

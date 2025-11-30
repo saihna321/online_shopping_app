@@ -1,10 +1,29 @@
+enum Category { phone, tablet, laptop, camera, accessories }
+
+extension CategoryExtension on Category {
+  String get displayName {
+    switch (this) {
+      case Category.phone:
+        return 'Гар утас';
+      case Category.tablet:
+        return 'Таблет';
+      case Category.laptop:
+        return 'Лаптоп';
+      case Category.camera:
+        return 'Камер';
+      case Category.accessories:
+        return 'Дагалдах хэрэгсэл';
+    }
+  }
+}
+
 class Product {
   final String id;
   final String name;
   final String description;
   final double price;
   final String imageUrl;
-  final List<String> categories;
+  final Category category;
   final bool isFeatured;
   final double rating;
   final int stock;
@@ -15,33 +34,9 @@ class Product {
     required this.description,
     required this.price,
     required this.imageUrl,
-    this.categories = const [],
+    required this.category,
     this.isFeatured = false,
     this.rating = 0,
     this.stock = 0,
   });
-
-  factory Product.fromJson(Map<String, dynamic> json) => Product(
-    id: json['id'],
-    name: json['name'],
-    description: json['description'],
-    price: json['price'].toDouble(),
-    imageUrl: json['imageUrl'],
-    categories: List<String>.from(json['categories'] ?? []),
-    isFeatured: json['isFeatured'] ?? false,
-    rating: (json['rating'] ?? 0).toDouble(),
-    stock: json['stock'] ?? 0,
-  );
-
-  Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'description': description,
-    'price': price,
-    'imageUrl': imageUrl,
-    'categories': categories,
-    'isFeatured': isFeatured,
-    'rating': rating,
-    'stock': stock,
-  };
 }
