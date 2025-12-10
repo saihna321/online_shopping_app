@@ -9,9 +9,9 @@ class ProductDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0E0F11),
+      backgroundColor: const Color(0xFF131416),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0E0F11),
+        backgroundColor: const Color(0xFF131416),
         elevation: 0,
         title: Text(product.name, style: const TextStyle(color: Colors.white)),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -58,7 +58,7 @@ class ProductDetailsScreen extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  "${product.price.toStringAsFixed(2)}₮",
+                  "${product.price.toString()}₮",
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 22,

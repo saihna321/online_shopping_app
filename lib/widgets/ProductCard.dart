@@ -39,7 +39,7 @@ class ProductCard extends StatelessWidget {
               product.imageUrl,
               fit: BoxFit.cover,
               width: double.infinity,
-              height: 100, // fixed height for side by side cards
+              height: 100,
             ),
           ),
           const SizedBox(height: 8),
@@ -69,7 +69,7 @@ class ProductCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "\$${product.price.toStringAsFixed(2)}₮",
+                "${product.price.toString()}₮",
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,

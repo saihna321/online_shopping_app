@@ -32,7 +32,9 @@ class _ShoppingState extends State<Shopping> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF1F2125),
-      body: widgetOptions.elementAt(_selectedIndex),
+
+      body: widgetOptions[_selectedIndex],
+
       bottomNavigationBar: BottomBar(
         selectedIndex: _selectedIndex,
         onTap: _onItemTapped,

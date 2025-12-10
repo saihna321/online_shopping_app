@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:online_shopping_app/screens/categories_screen.dart';
 import 'package:online_shopping_app/widgets/GradientCard.dart';
 
 class OntslohBaraa extends StatelessWidget {
@@ -42,7 +43,14 @@ class OntslohBaraa extends StatelessWidget {
                           elevation: 8,
                           shadowColor: Colors.black,
                         ),
-                        onPressed: () {},
+                        onPressed: () {
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (builder) => CategoriesScreen(),
+                          //   ),
+                          // );
+                        },
                         child: Text('Бараа үзэх'),
                       ),
                     ],

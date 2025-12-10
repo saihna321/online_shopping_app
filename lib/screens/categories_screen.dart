@@ -73,6 +73,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
                     const SizedBox(height: 20),
 
+                    Divider(color: Colors.white24, thickness: 1),
+                    const SizedBox(height: 20),
                     // Second repeated section
                     const Text(
                       "Таблет",
@@ -86,7 +88,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                     ProductGrid(),
 
                     const SizedBox(height: 20),
-
+                    Divider(color: Colors.white24, thickness: 1),
+                    const SizedBox(height: 20),
                     // Third repeated section
                     const Text(
                       "LapTop",

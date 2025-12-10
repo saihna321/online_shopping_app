@@ -68,6 +68,7 @@ class HomeScreen extends StatelessWidget {
             ),
             SizedBox(height: 20),
             ProductGrid(),
+            SizedBox(height: 20),
             ProductGrid(),
           ],
         ),
