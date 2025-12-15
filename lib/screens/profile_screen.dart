@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'login_screen.dart';
+import 'register_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -31,10 +33,11 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
+            // Лого хэсэг
             Center(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+                children: const [
                   Icon(Icons.shopify_sharp, size: 40, color: Colors.white),
                   SizedBox(width: 12),
                   Text(
@@ -48,11 +51,34 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 40),
-            ElevatedButton(onPressed: () {}, child: Text('Нэвтрэх')),
-            SizedBox(height: 20),
-            Text("Шинэ хэрэглэгч бол:"),
-            ElevatedButton(onPressed: () {}, child: Text('Бүртгүүлэх')),
+
+            const SizedBox(height: 40),
+
+            // Нэвтрэх товч
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginScreen()),
+                );
+              },
+              child: const Text('Нэвтрэх'),
+            ),
+
+            const SizedBox(height: 20),
+
+            const Text("Шинэ хэрэглэгч бол:"),
+
+            // Бүртгүүлэх товч
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const RegisterScreen()),
+                );
+              },
+              child: const Text('Бүртгүүлэх'),
+            ),
           ],
         ),
       ),
