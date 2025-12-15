@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:online_shopping_app/services/auth_service.dart';
 import 'home_screen.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -6,6 +7,8 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final emailController = TextEditingController();
+    final passwordController = TextEditingController();
     return Scaffold(
       appBar: AppBar(title: const Text("Нэвтрэх")),
       body: Center(
@@ -31,13 +34,18 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               ElevatedButton(
-                onPressed: () {
-                  // Амжилттай нэвтэрсэн гэж үзээд HomeScreen рүү шилжүүлнэ
+                onPressed: () async {
+                  await AuthService().login(
+                    emailController.text.trim(),
+                    passwordController.text.trim(),
+                  );
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(builder: (context) => const HomeScreen()),
                   );
                 },
+
+                // Амжилттай нэвтэрсэн гэж үзээд HomeScreen рүү шилжүүлнэ
                 child: const Text("Нэвтрэх"),
               ),
             ],
