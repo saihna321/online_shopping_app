@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:online_shopping_app/data/dummy_products.dart';
 
-class CartScreen extends StatelessWidget {
+class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
   @override
+  State<CartScreen> createState() => _CartScreenState();
+}
+
+class _CartScreenState extends State<CartScreen> {
+  int quantity = 1; // эхний тоо ширхэг
+
+  @override
   Widget build(BuildContext context) {
+    final product = dummyProducts[0];
+    final double totalPrice = product.price.toDouble() * quantity;
+
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -14,9 +24,9 @@ class CartScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(Icons.arrow_back, color: Colors.white),
-                  SizedBox(width: 8),
-                  Text(
+                  const Icon(Icons.arrow_back, color: Colors.white),
+                  const SizedBox(width: 8),
+                  const Text(
                     "Буцах",
                     style: TextStyle(
                       color: Colors.white,
@@ -24,8 +34,8 @@ class CartScreen extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  Spacer(),
-                  Text(
+                  const Spacer(),
+                  const Text(
                     "Сагс",
                     style: TextStyle(
                       color: Colors.white,
@@ -35,14 +45,36 @@ class CartScreen extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 20),
 
-              SizedBox(height: 20),
-
+              // CartItem
               CartItem(
-                imageUrl: dummyProducts[0].imageUrl,
-                name: dummyProducts[0].name,
-                price: dummyProducts[0].price.toDouble(),
-                quantity: dummyProducts[0].stock,
+                imageUrl: product.imageUrl,
+                name: product.name,
+                price: product.price.toDouble(),
+                quantity: quantity,
+                onIncrease: () {
+                  setState(() {
+                    quantity++;
+                  });
+                },
+                onDecrease: () {
+                  setState(() {
+                    if (quantity > 1) quantity--;
+                  });
+                },
+              ),
+
+              const SizedBox(height: 20),
+
+              // Нийт үнэ
+              Text(
+                "Нийт үнэ: \$${totalPrice.toStringAsFixed(2)}",
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -57,6 +89,8 @@ class CartItem extends StatelessWidget {
   final String name;
   final double price;
   final int quantity;
+  final VoidCallback onIncrease;
+  final VoidCallback onDecrease;
 
   const CartItem({
     super.key,
@@ -64,6 +98,8 @@ class CartItem extends StatelessWidget {
     required this.name,
     required this.price,
     required this.quantity,
+    required this.onIncrease,
+    required this.onDecrease,
   });
 
   @override
@@ -104,7 +140,7 @@ class CartItem extends StatelessWidget {
                   "\$${price.toStringAsFixed(2)}",
                   style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
                 Container(
                   height: 40,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -114,51 +150,33 @@ class CartItem extends StatelessWidget {
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
-                    children: const [
+                    children: [
                       // Minus
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          "-",
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                      IconButton(
+                        onPressed: onDecrease,
+                        icon: const Icon(Icons.remove, size: 20),
                       ),
 
                       // Quantity number
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16),
-                        child: Text(
-                          "1",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
+                      Text(
+                        "$quantity",
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
                         ),
                       ),
 
                       // Plus
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          "+",
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                      IconButton(
+                        onPressed: onIncrease,
+                        icon: const Icon(Icons.add, size: 20),
                       ),
                     ],
                   ),
                 ),
               ],
             ),
-          ),
-          Text(
-            "x$quantity",
-            style: const TextStyle(color: Colors.white70, fontSize: 14),
           ),
         ],
       ),
