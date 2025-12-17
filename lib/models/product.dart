@@ -24,7 +24,6 @@ class Product {
   final int price;
   final String imageUrl;
   final Category category;
-  final bool isFeatured;
   final double rating;
   final int stock;
 
@@ -35,7 +34,6 @@ class Product {
     required this.price,
     required this.imageUrl,
     required this.category,
-    this.isFeatured = false,
     this.rating = 0,
     this.stock = 0,
   });

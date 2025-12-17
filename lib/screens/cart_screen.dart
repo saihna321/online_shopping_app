@@ -18,11 +18,11 @@ class _CartScreenState extends State<CartScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Row(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
                 children: [
                   const Icon(Icons.arrow_back, color: Colors.white),
                   const SizedBox(width: 8),
@@ -45,39 +45,83 @@ class _CartScreenState extends State<CartScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
+            ),
+            const SizedBox(height: 20),
 
-              // CartItem
-              CartItem(
-                imageUrl: product.imageUrl,
-                name: product.name,
-                price: product.price.toDouble(),
-                quantity: quantity,
-                onIncrease: () {
-                  setState(() {
-                    quantity++;
-                  });
-                },
-                onDecrease: () {
-                  setState(() {
-                    if (quantity > 1) quantity--;
-                  });
-                },
-              ),
-
-              const SizedBox(height: 20),
-
-              // Нийт үнэ
-              Text(
-                "Нийт үнэ: \$${totalPrice.toStringAsFixed(2)}",
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+            // CartItem (scrollable if multiple items)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: SingleChildScrollView(
+                  child: CartItem(
+                    imageUrl: product.imageUrl,
+                    name: product.name,
+                    price: product.price.toDouble(),
+                    quantity: quantity,
+                    onIncrease: () {
+                      setState(() {
+                        quantity++;
+                      });
+                    },
+                    onDecrease: () {
+                      setState(() {
+                        if (quantity > 1) quantity--;
+                      });
+                    },
+                  ),
                 ),
               ),
-            ],
-          ),
+            ),
+
+            // Bottom section with total and buy button
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1E1F22),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(20),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Нийт үнэ
+                  Text(
+                    "Нийт үнэ: \$${totalPrice.toStringAsFixed(2)}",
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Худалдан авах button
+                  ElevatedButton(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Захиалга хийгдлээ')),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text(
+                      "Худалдан авах",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

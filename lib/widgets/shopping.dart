@@ -33,7 +33,7 @@ class _ShoppingState extends State<Shopping> {
     return Scaffold(
       backgroundColor: const Color(0xFF1F2125),
 
-      body: widgetOptions[_selectedIndex],
+      body: IndexedStack(index: _selectedIndex, children: widgetOptions),
 
       bottomNavigationBar: BottomBar(
         selectedIndex: _selectedIndex,

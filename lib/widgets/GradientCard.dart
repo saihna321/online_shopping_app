@@ -13,6 +13,7 @@ class GradientCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: 380,
       padding: padding,
       decoration: BoxDecoration(
         gradient: const LinearGradient(

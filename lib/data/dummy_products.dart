@@ -8,7 +8,6 @@ final List<Product> dummyProducts = [
     price: 3980000,
     imageUrl: 'https://picsum.photos/200?random=1',
     rating: 4.8,
-    isFeatured: true,
     category: Category.phone,
   ),
   Product(

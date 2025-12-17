@@ -36,6 +36,16 @@ class MyApp extends StatelessWidget {
         bodyMedium: TextStyle(color: Colors.white70),
         titleLarge: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
       ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF3A3D42),
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+        ),
+      ),
       iconTheme: const IconThemeData(color: Colors.white70),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
