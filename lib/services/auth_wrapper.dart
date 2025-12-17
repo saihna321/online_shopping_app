@@ -20,18 +20,9 @@ class _AdminCheckWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<bool>(
-      future: AdminService().isAdmin(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-
-        final isAdmin = snapshot.data ?? false;
-        return isAdmin ? const AdminScreen() : const Shopping();
-      },
-    );
+    // Always show the Shopping UI as the app root so users (including admins)
+    // can browse and access the Admin panel from Profile. This prevents
+    // trapping admins on the AdminScreen as the root widget.
+    return const Shopping();
   }
 }
