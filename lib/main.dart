@@ -3,6 +3,7 @@ import 'package:online_shopping_app/services/auth_wrapper.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 import 'package:online_shopping_app/services/cart_service.dart';
+import 'package:online_shopping_app/services/order_service.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -60,8 +61,11 @@ class MyApp extends StatelessWidget {
       ),
     );
 
-    return ChangeNotifierProvider(
-      create: (_) => CartService(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => CartService()),
+        ChangeNotifierProvider(create: (_) => OrderService()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: darkTheme,

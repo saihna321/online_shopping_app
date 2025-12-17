@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:online_shopping_app/services/admin_service.dart';
+import 'package:online_shopping_app/services/order_service.dart';
 import 'package:online_shopping_app/models/product.dart';
 
 class AdminScreen extends StatefulWidget {
@@ -185,14 +187,11 @@ class _AdminScreenState extends State<AdminScreen>
   }
 
   Widget _buildOrdersTab() {
-    return FutureBuilder<List<Map<String, dynamic>>>(
-      future: _adminService.getOrders(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        }
+    return Consumer<OrderService>(
+      builder: (context, orderService, _) {
+        final orders = orderService.orders;
 
-        if (!snapshot.hasData || snapshot.data!.isEmpty) {
+        if (orders.isEmpty) {
           return const Center(
             child: Text(
               'Захиалга байхгүй',
@@ -201,7 +200,6 @@ class _AdminScreenState extends State<AdminScreen>
           );
         }
 
-        final orders = snapshot.data!;
         return ListView.builder(
           padding: const EdgeInsets.all(16),
           itemCount: orders.length,
@@ -214,30 +212,113 @@ class _AdminScreenState extends State<AdminScreen>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Захиалга #${order['id'].toString().substring(0, 8)}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Захиалга #${order.id.substring(0, 8)}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: order.status == 'completed'
+                                ? Color(0xFF005532)
+                                : Colors.orange,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            order.status == 'completed'
+                                ? 'Дууссан'
+                                : 'Хүлээгдэж байна',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Хэрэглэгч: ${order['userId'] ?? 'Unknown'}',
+                      'Хэрэглэгч: ${order.userEmail}',
                       style: const TextStyle(color: Colors.white70),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Нийт: \$${order['total']?.toStringAsFixed(2) ?? '0.00'}',
-                      style: const TextStyle(
-                        color: Color(0xFF005532),
-                        fontWeight: FontWeight.bold,
-                      ),
+                      'Огноо: ${order.createdAt.toString().split('.')[0]}',
+                      style: const TextStyle(color: Colors.white70),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Статус: ${order['status'] ?? 'Хүлээгдэж байна'}',
-                      style: const TextStyle(color: Colors.orange),
+                    const SizedBox(height: 8),
+                    const Divider(color: Colors.white24),
+                    const SizedBox(height: 8),
+                    // Order items
+                    ...order.items.map((item) {
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 8.0),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    item.product.name,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  Text(
+                                    '${item.quantity}x ${item.product.price}₮',
+                                    style: const TextStyle(
+                                      color: Colors.white70,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Text(
+                              '${item.totalPrice}₮',
+                              style: const TextStyle(
+                                color: Color(0xFF4CAF50),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }).toList(),
+                    const Divider(color: Colors.white24),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Нийт үнэ:',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          '${order.totalPrice}₮',
+                          style: const TextStyle(
+                            color: Color(0xFF4CAF50),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),

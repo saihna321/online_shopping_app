@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/cart_service.dart';
+import '../services/order_service.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -107,16 +108,40 @@ class CartScreen extends StatelessWidget {
                       ElevatedButton(
                         onPressed: items.isEmpty
                             ? null
-                            : () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Захиалга хийгдлээ'),
-                                  ),
-                                );
-                                cartService.clear();
+                            : () async {
+                                try {
+                                  // Create order in OrderService
+                                  await OrderService().createOrder(
+                                    items,
+                                    totalPrice,
+                                  );
+
+                                  // Clear cart
+                                  cartService.clear();
+
+                                  // Show success
+                                  if (context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text('Захиалга хийгдлээ'),
+                                      ),
+                                    );
+                                    // Navigate back to home (pop until home)
+                                    Navigator.of(
+                                      context,
+                                    ).popUntil((route) => route.isFirst);
+                                  }
+                                } catch (e) {
+                                  if (context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text('Алдаа: ${e.toString()}'),
+                                      ),
+                                    );
+                                  }
+                                }
                               },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF4CAF50),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
