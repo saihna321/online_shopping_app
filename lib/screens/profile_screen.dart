@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:online_shopping_app/widgets/GradientCard.dart';
+import 'package:online_shopping_app/services/admin_service.dart';
+import 'admin_screen.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
 
@@ -17,6 +19,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   File? _profileImage;
   final ImagePicker _picker = ImagePicker();
+  final AdminService _adminService = AdminService();
 
   Future<void> _pickImage() async {
     final XFile? picked = await _picker.pickImage(
@@ -181,6 +184,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                       const SizedBox(height: 30),
+                      // Admin Panel button (show if user is admin or admin@gmail.com)
+                      FutureBuilder<bool>(
+                        future: _adminService.isAdmin(),
+                        builder: (context, snapshot) {
+                          final isAdmin = snapshot.data ?? false;
+                          final isAdminEmail = user?.email == 'admin@gmail.com';
+                          if (!isAdmin && !isAdminEmail)
+                            return const SizedBox.shrink();
+
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              ElevatedButton.icon(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => const AdminScreen(),
+                                    ),
+                                  );
+                                },
+                                icon: const Icon(Icons.admin_panel_settings),
+                                label: const Text('Админ Панель'),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.deepPurpleAccent,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                            ],
+                          );
+                        },
+                      ),
                       ElevatedButton.icon(
                         onPressed: () async {
                           await FirebaseAuth.instance.signOut();
