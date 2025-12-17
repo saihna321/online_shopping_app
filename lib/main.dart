@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:online_shopping_app/services/auth_wrapper.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:provider/provider.dart';
+import 'package:online_shopping_app/services/cart_service.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -58,10 +60,13 @@ class MyApp extends StatelessWidget {
       ),
     );
 
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: darkTheme,
-      home: const AuthWrapper(),
+    return ChangeNotifierProvider(
+      create: (_) => CartService(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: darkTheme,
+        home: const AuthWrapper(),
+      ),
     );
   }
 }

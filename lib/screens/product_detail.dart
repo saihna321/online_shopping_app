@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:online_shopping_app/screens/profile_screen.dart';
 import '../models/product.dart';
+import '../models/cart_item.dart';
+import '../services/cart_service.dart';
 import 'login_screen.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
@@ -121,6 +123,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     }
 
                     // User is authenticated: add to cart
+                    CartService().addItem(
+                      CartItem(product: widget.product, quantity: 1),
+                    );
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('Сагсанд нэмэгдлээ')),
                     );

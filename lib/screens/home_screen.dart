@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:online_shopping_app/widgets/ProductCard.dart';
 import 'package:online_shopping_app/widgets/ontsloh.dart';
 import 'package:online_shopping_app/widgets/product_grid.dart';
+import 'package:online_shopping_app/screens/cart_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:online_shopping_app/services/cart_service.dart';
 import '../data/dummy_products.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -42,10 +45,29 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          actions: const [
+          actions: [
             Padding(
-              padding: EdgeInsetsGeometry.all(20),
-              child: Badge(smallSize: 8, child: Icon(Icons.shopping_bag)),
+              padding: const EdgeInsets.all(20),
+              child: Consumer<CartService>(
+                builder: (context, cartService, _) {
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const CartScreen()),
+                      );
+                    },
+                    child: Badge(
+                      label: Text(
+                        cartService.itemCount.toString(),
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                      isLabelVisible: cartService.itemCount > 0,
+                      child: const Icon(Icons.shopping_bag),
+                    ),
+                  );
+                },
+              ),
             ),
           ],
         ),
